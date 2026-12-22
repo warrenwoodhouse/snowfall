@@ -1,53 +1,7 @@
-/* Snowfall Plugin — original code for Warren Woodhouse / GotGames.
-   Inspired by festive map sites such as MapGenie's holiday snow. Not MapGenie code.
-
-   Install (upload this folder to games/plugins/, then add before </body>):
-     <script src="https://warrenwoodhouse.github.io/games/plugins/snowfall/plugin.js"></script>
-
-   Optional settings on the script tag itself:
-     <script src=".../snowfall/plugin.js"
-             data-count="90" data-speed="1" data-wind="0.4"
-             data-max-size="14" data-opacity="0.9" data-months="12,1"></script>
-   data-months limits auto-start to those months (1-12), so the tag can
-   stay in the page all year. Leave it off to snow whenever loaded.
-   data-auto="false" loads the plugin without starting it.
-
-   Or from JavaScript (works even after auto-start; flakes rebuild live):
-     Snowfall.start({ count: 90, speed: 1.2, wind: 0.5, maxSize: 14, opacity: 0.9 });
-     Snowfall.stop();  Snowfall.toggle();  Snowfall.isRunning();
-
-   The canvas is fixed, full-screen, aria-hidden and pointer-events:none,
-   so clicks, taps and map dragging pass straight through it.
-   Auto-start respects prefers-reduced-motion; an explicit Snowfall.start()
-   or Snowfall.toggle() is treated as the visitor's own choice. */
-(function () {
-  'use strict';
-  if (window.Snowfall) return; // loaded twice: keep the first copy
-
-  var script = document.currentScript;
-  var data = (script && script.dataset) || {};
-
-  function num(value, fallback) {
-    var n = parseFloat(value);
-    return isFinite(n) ? n : fallback;
-  }
-
-  var opts = {
-    count: null,                 // null = scale to screen size
-    speed: num(data.speed, 1),
-    wind: num(data.wind, 0.4),   // sideways drift, px per second x10
-    maxSize: num(data.maxSize, 14),
-    opacity: num(data.opacity, 0.9),
-    zIndex: num(data.zIndex, 9999)
-  };
-  if (data.count) opts.count = num(data.count, null);
-
-  var canvas = null, ctx = null, flakes = [], raf = null, lastTime = 0;
-  var resizeTimer = null, listening = false;
-
-  /* One soft-edged sprite, drawn at different sizes/alphas, gives the
-     out-of-focus bokeh look of the big flakes in the screenshot without
-     paying for a gradient or shadow blur on every flake every frame. */
+/* Snowfall Plugin
+/* Author: Warren Woodhouse - github.com/warrenwoodhouse
+/* Documentation URL: warrenwoodhouse.github.io/snowfall
+*/
   var sprite = document.createElement('canvas');
   sprite.width = sprite.height = 64;
   (function () {
