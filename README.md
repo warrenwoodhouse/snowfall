@@ -9,7 +9,7 @@ Add the following line just before `</body>` on any page:
 
 ```
 html
-<script data-months="12,1" src="https://warrenwoodhouse.github.io/snowfall/snowfall.js"></script>
+<script data-months="12,1" src="https://warrenwoodhouse.github.io/snowfall/plugin.js"></script>
 ```
 
 Snow starts automatically. The canvas is fixed, full-screen and
