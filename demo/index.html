@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Snowfall Plugin Demo</title>
+<style>
+  body { margin:0; min-height:100vh; background:#12263a; color:#fff;
+         font-family:system-ui, sans-serif; display:grid; place-items:center;
+         text-align:center; padding:1rem; box-sizing:border-box; }
+  h1 { font-size:clamp(2rem, 8vw, 3.5rem); margin:0 0 .5rem; }
+  p { opacity:.85; }
+  button { font:inherit; padding:.6rem 1.2rem; border:0; border-radius:999px;
+           background:#e63950; color:#fff; cursor:pointer; }
+</style>
+</head>
+<body>
+  <main>
+    <h1>❄ Happy Holidays! ❄</h1>
+    <p>Snowfall plugin demo — the button still works, clicks pass through the snow.</p>
+    <button type="button" onclick="Snowfall.toggle()">Toggle snow</button>
+  </main>
+  <script src="plugin.js"></script>
+</body>
+</html>
